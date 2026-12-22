@@ -616,5 +616,21 @@
    "Pendiente",
    "Abierto"
   ]
+ },
+ {
+  "id": "2026-12-22-001",
+  "fecha": "2026-12-22",
+  "chat": "Adolfo Personal",
+  "categoria": "Databricks",
+  "tipo": "Pendiente",
+  "estado": "Abierto",
+  "titulo": "Investigar cómo funciona Lakeflow de Databricks",
+  "resumen": "Leer la documentación oficial de Lakeflow, la solución de Databricks para ingerir, transformar y orquestar datos, y entender sus cuatro piezas: Lakeflow Connect, Lakeflow pipelines (antes DLT), Lakeflow Designer y Lakeflow Jobs.",
+  "detalle": "Documentación oficial para revisar:\n\n1. Visión general (Lakeflow y sus componentes)\n   https://docs.databricks.com/aws/en/data-engineering/\n\n2. Lakeflow Connect: ingesta con conectores gestionados\n   https://docs.databricks.com/aws/en/ingestion/overview\n   https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/\n\n3. Lakeflow pipelines (Spark Declarative Pipelines, antes DLT): flows, streaming tables, materialized views y sinks\n   https://docs.databricks.com/aws/en/ldp/concepts/\n   https://docs.databricks.com/aws/en/getting-started/starter-journey/build-first-pipeline/\n\n4. Lakeflow Jobs: orquestación, tareas, programaciones y triggers\n   https://docs.databricks.com/aws/en/jobs/\n   https://docs.databricks.com/aws/en/getting-started/starter-journey/orchestration\n   https://docs.databricks.com/aws/en/jobs/tasks/pipeline\n\nPreguntas a responder: cuándo usar pipelines declarativos frente a Jobs, cómo se combinan Connect + pipelines + Jobs, y qué equivalencias tiene con Fabric (pipelines, Dataflow Gen2, notebooks).",
+  "tags": [
+   "Databricks",
+   "Lakeflow",
+   "investigación"
+  ]
  }
 ]
