@@ -348,8 +348,8 @@ function guardarLocal(){ try { localStorage.setItem(LS, JSON.stringify(locales))
 
 function todas(){
   const m = new Map();
-  base.forEach(e => m.set(e.id, e));
-  locales.forEach(e => m.set(e.id, e));
+  base.forEach(e => m.set(e.id, coherente(e)));
+  locales.forEach(e => m.set(e.id, coherente(e)));
   return [...m.values()].filter(e => !e._borrada);
 }
 
@@ -440,13 +440,34 @@ function render(){
     const a = el('div','actions');
     const be = el('button',null,'Editar'); be.onclick = () => abrir(e);
     const bs = el('button',null, e.estado === 'Abierto' ? 'Marcar resuelto' : 'Reabrir');
-    bs.onclick = () => { upsert({...e, estado: e.estado === 'Abierto' ? 'Resuelto' : 'Abierto'}); };
+    bs.onclick = () => cambiarEstado(e, e.estado === 'Abierto' ? 'Resuelto' : 'Abierto');
     const bd = el('button',null,'Borrar'); bd.onclick = () => { if (confirm('¿Borrar esta entrada?')) upsert({...e, _borrada:true}); };
     const bl = el('button',null,'Enlace'); bl.onclick = async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname + '#e=' + e.id); bl.textContent = 'Copiado ✓'; setTimeout(() => bl.textContent = 'Enlace', 1500); } catch {} };
     a.append(be, bs, bl, bd); c.append(a);
     L.append(c);
   });
 }
+
+/* ---------- Coherencia tipo / estado / etiquetas ----------
+   - Un "Pendiente" solo puede estar Abierto. Al resolverlo (o marcarlo Hecho) deja de ser Pendiente:
+     pasa a tipo "Cambio" y guarda eraPendiente para volver a "Pendiente" si se reabre.
+   - Las etiquetas que repiten un tipo o un estado (#Pendiente, #Abierto, #Resuelto, #Hecho…) se
+     actualizan: se quita la anterior y, si la entrada ya las usaba, se pone la nueva. */
+const TIPOS_TAG = ['Cambio','Consulta','Decisión','Hallazgo','Pendiente'], ESTADOS_TAG = ['Abierto','Resuelto','Hecho'];
+function coherente(e){
+  const n = {...e};
+  if (n.tipo === 'Pendiente' && n.estado !== 'Abierto'){ n.tipo = 'Cambio'; n.eraPendiente = true; }
+  else if (n.eraPendiente && n.estado === 'Abierto'){ n.tipo = 'Pendiente'; delete n.eraPendiente; }
+  else if (n.tipo === 'Pendiente') delete n.eraPendiente;
+  const low = x => String(x).toLowerCase(), tags = n.tags || [];
+  const teniaTipo = tags.some(t => TIPOS_TAG.some(x => low(x) === low(t))), teniaEstado = tags.some(t => ESTADOS_TAG.some(x => low(x) === low(t)));
+  let out = tags.filter(t => !TIPOS_TAG.concat(ESTADOS_TAG).some(x => low(x) === low(t)));
+  if (teniaTipo) out.push(n.tipo);
+  if (teniaEstado) out.push(n.estado);
+  n.tags = out;
+  return n;
+}
+function cambiarEstado(e, estado){ upsert(coherente({...e, estado})); }
 
 function upsert(e){
   const i = locales.findIndex(x => x.id === e.id);
@@ -492,7 +513,8 @@ $('form').addEventListener('submit', ev => {
     titulo: f.titulo.value.trim(), resumen: f.resumen.value.trim(), detalle: f.detalle.value,
     tags: f.tags.value.split(',').map(s => s.trim()).filter(Boolean)
   };
-  upsert(e);
+  if (editando && editando.eraPendiente && e.tipo === 'Cambio') e.eraPendiente = true;
+  upsert(coherente(e));
 });
 $('cancelar').onclick = () => $('dlg').close();
 $('nuevo').onclick = () => abrir(null);
