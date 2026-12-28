@@ -632,5 +632,21 @@
    "Lakeflow",
    "investigación"
   ]
+ },
+ {
+  "id": "2026-12-28-001",
+  "fecha": "2026-12-28",
+  "chat": "Adolfo Personal",
+  "categoria": "Repos y código",
+  "tipo": "Cambio",
+  "estado": "Hecho",
+  "titulo": "COGP REAL: SAP_CO_CASCADEO_PP subido a main (PRD) y a dev",
+  "resumen": "El 2026-12-28 se subió el notebook SAP_CO_CASCADEO_PP del COGP REAL al repo privado AdolfoA/CBC: la versión con cambios a main (PRD) y el respaldo del 23-12-26 (antes de cambios) a dev. En las dos ramas queda en COGP Real/SAP_CO_CASCADEO_PP.ipynb.",
+  "detalle": "main (PRD), 2026-12-28 11:07: se crea COGP Real/SAP_CO_CASCADEO_PP.ipynb con la versión con cambios y se actualiza el README (main = PRD). Commit 05dde92.\n\ndev, 2026-12-28 11:08: el BKP_23-12-26_Antes_de_Cambios se sube como nueva versión del archivo _new_idea__SAP_CO_CASCADEO_PP.ipynb. Commit 9b12c66. La versión anterior (new idea) queda en el historial, commit dae9acc.\n\ndev, 2026-12-28 11:10: se renombra _new_idea__SAP_CO_CASCADEO_PP.ipynb a SAP_CO_CASCADEO_PP.ipynb, el mismo nombre que en PRD, sin perder el historial. Commit 490800d.\n\nLos dos notebooks se subieron sin salidas (convención del repo).",
+  "tags": [
+   "informativo github",
+   "COGP REAL",
+   "SAP_CO_CASCADEO_PP"
+  ]
  }
 ]
